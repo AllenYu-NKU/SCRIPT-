@@ -4,7 +4,7 @@ library("org.Hs.eg.db")
 library("enrichplot")
 library("ggplot2")
 
-rt=read.csv("03_DEG_significant-delete-MT-GENES.csv",header=T,check.names=F)   
+rt=read.csv("03_DEG_significant.csv",header=T,check.names=F)   
 
 rt$ENTREZid = mapIds(x = org.Hs.eg.db,
                      keys = rt$gene, 
@@ -21,12 +21,12 @@ head(kk)[,1:6]
 
 kk_dt <- as.data.frame(kk)
 dim(kk_dt)
-write.csv(kk_dt,file = "kegg-results-delete-MT-GENES.csv",row.names = T)
+write.csv(kk_dt,file = "kegg-results.csv",row.names = T)
 
 
 library(ggplot2)
 
-kegg <- read.csv(file="kegg-results-delete-MT-GENES.csv", stringsAsFactors = FALSE)
+kegg <- read.csv(file="kegg-results.csv", stringsAsFactors = FALSE)
 dat <- head(kegg, 10L)
 
 
@@ -76,7 +76,7 @@ p <- ggplot(dat, aes(x = ratio, y = pathway)) +
   )
 
 ggsave(
-  filename = "KEGG_top10-DELETE-MT-GENES.pdf",
+  filename = "KEGG_top10.pdf",
   plot = p,
   device = "pdf",
   width = 9,
