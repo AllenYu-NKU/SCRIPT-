@@ -1,6 +1,6 @@
 
 library(survival)
-pFilter=1      
+pFilter=0.05      
 rt=read.table("clinical_exp.txt",header=T,sep="\t",check.names=F,row.names=1)   
 outTab=data.frame()
 sigGenes=c("futime","fustat")
